@@ -138,10 +138,24 @@ func (m *Sim) Step(d time.Duration) error {
 	return nil
 }
 
-// arrivals: roughly one new order per 40 factory minutes.
+// Backlog seeds n orders at once (a fresh rehearsal starts with a queue).
+func (m *Sim) Backlog(n int) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for i := 0; i < n; i++ {
+		m.arrive()
+	}
+}
+
+// arrivals: roughly one new order per 25 factory minutes.
 func (m *Sim) arrivals(d time.Duration) {
-	lambda := d.Minutes() / 40
-	for n := poisson(m.rng, lambda); n > 0; n-- {
+	for n := poisson(m.rng, d.Minutes()/25); n > 0; n-- {
+		m.arrive()
+	}
+}
+
+func (m *Sim) arrive() {
+	{
 		z := m.zones[m.rng.IntN(len(m.zones))]
 		list := titles[z.ID]
 		if len(list) == 0 {
