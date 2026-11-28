@@ -1,0 +1,70 @@
+# The rehearsal factory: an e-commerce codebase worked by a band of eight
+# agents across four model vendors. `band serve --sim` runs it with a seeded
+# swarm; `band init` copies it into .band/factory.yaml as a starting point.
+name: Tessellate storefront
+
+zones:
+  - id: web
+    name: Storefront web
+    description: React storefront, product pages and checkout UI.
+    paths: [web/, packages/ui/]
+    ceiling: 4
+    risk: 0
+  - id: api
+    name: Public API
+    description: HTTP handlers, pagination, validation.
+    paths: [services/api/]
+    ceiling: 4
+    risk: 0
+  - id: search
+    name: Search
+    description: Indexing, ranking and query parsing.
+    paths: [services/search/]
+    ceiling: 4
+    risk: 0
+  - id: docs
+    name: Docs
+    description: Guides, API reference, changelog.
+    paths: [docs/, README.md]
+    ceiling: 4
+    risk: 0
+  - id: db
+    name: Database
+    description: Schema migrations and query layer.
+    paths: [db/, migrations/]
+    ceiling: 3
+    risk: 1
+  - id: auth
+    name: Identity
+    description: Sessions, OAuth, password reset.
+    paths: [services/auth/]
+    ceiling: 2
+    risk: 1
+  - id: payments
+    name: Payments
+    description: Charges, refunds, ledger reconciliation.
+    paths: [services/payments/]
+    ceiling: 2
+    risk: 1
+  - id: infra
+    name: Infrastructure
+    description: Terraform, CI pipelines, deploy scripts.
+    paths: [infra/, .github/]
+    ceiling: 1
+    risk: 1
+
+agents:
+  - { id: oboe,     name: Oboe,     vendor: anthropic, model: claude,  roles: [architect, builder], wip_limit: 2 }
+  - { id: cello,    name: Cello,    vendor: openai,    model: gpt,     roles: [builder, inspector], wip_limit: 2 }
+  - { id: kora,     name: Kora,     vendor: google,    model: gemini,  roles: [inspector],          wip_limit: 3 }
+  - { id: tabla,    name: Tabla,    vendor: anthropic, model: claude,  roles: [builder],            wip_limit: 1 }
+  - { id: marimba,  name: Marimba,  vendor: mistral,   model: mistral, roles: [builder, inspector], wip_limit: 1 }
+  - { id: sitar,    name: Sitar,    vendor: openai,    model: gpt,     roles: [architect, builder], wip_limit: 1 }
+  - { id: theremin, name: Theremin, vendor: local,     model: llama,   roles: [inspector],          wip_limit: 2 }
+  - { id: bassoon,  name: Bassoon,  vendor: google,    model: gemini,  roles: [builder],            wip_limit: 1 }
+
+policy:
+  soak_hours: 6
+  audit_rate: 0.25
+  offer_minutes: 45
+  promote_after: [1, 1, 2, 2]

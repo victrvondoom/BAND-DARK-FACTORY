@@ -1,0 +1,82 @@
+/* BAND design tokens — from .agent/design.md. Light is data: amber only ever means a human is needed. */
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --console: #202328;
+  --panel: #282c32;
+  --seam: #3a3f46;
+  --floor-dark: #121417;
+
+  /* ink */
+  --chalk: #ede9e1;
+  --dust: #9096a0;
+
+  /* light + alarm */
+  --sodium: #ffb24a;
+  --andon: #ff5a47;
+  --led: #effaff;
+
+  /* derived (same hues, used for washes, hover and focus) */
+  --sodium-wash: rgb(255 178 74 / 0.12);
+  --sodium-line: rgb(255 178 74 / 0.45);
+  --andon-wash: rgb(255 90 71 / 0.14);
+  --andon-line: rgb(255 90 71 / 0.55);
+  --led-glow: rgb(239 250 255 / 0.55);
+  --chalk-wash: rgb(237 233 225 / 0.06);
+  --chalk-wash-2: rgb(237 233 225 / 0.1);
+  --ink-on-sodium: #1d1406;
+
+  /* bay lighting by oversight level: floor colour + sodium pool alpha */
+  --bay-0-floor: #3b3328;
+  --bay-0-pool: 0.55;
+  --bay-1-floor: #322c25;
+  --bay-1-pool: 0.38;
+  --bay-2-floor: #29261f;
+  --bay-2-pool: 0.22;
+  --bay-3-floor: #1a1b1d;
+  --bay-3-pool: 0.07;
+  --bay-4-floor: #121417;
+  --bay-4-pool: 0;
+
+  /* chart ramp for darkness levels on the panel surface (one hue, validated ordinal: light = lit) */
+  --ramp-0: #ffd596;
+  --ramp-1: #ffb24a;
+  --ramp-2: #d08a35;
+  --ramp-3: #a26a2b;
+  --ramp-4: #7f5426;
+  --chart-grid: #343940;
+  --chart-axis: #4a5059;
+
+  /* type */
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-stencil: 'Big Shoulders Stencil Display Variable', 'Big Shoulders Display Variable', sans-serif;
+  --font-ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-28: 1.75rem;
+  --fs-40: 2.5rem;
+  --fs-64: 4rem;
+
+  /* radius by hierarchy */
+  --r-bay: 2px;
+  --r-panel: 4px;
+  --r-chip: 999px;
+  --r-dialog: 10px;
+
+  /* space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --shift-h: 56px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

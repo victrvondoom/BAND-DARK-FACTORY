@@ -1,0 +1,10 @@
+/band
+/bin/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.band/*.sqlite*
+internal/ui/dist/*
+!internal/ui/dist/.keep
+web/node_modules/
+coverage.out
