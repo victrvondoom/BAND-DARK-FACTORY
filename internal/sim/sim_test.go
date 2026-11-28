@@ -34,7 +34,11 @@ func run(t *testing.T, seed uint64, hours int) (*service.Service, *Sim) {
 // The whole factory runs end to end through the real service, the chain
 // stays intact, and some zones earn darkness from evidence alone.
 func TestRehearsalEndToEnd(t *testing.T) {
-	s, _ := run(t, 7, 72)
+	hours := 72
+	if testing.Short() {
+		hours = 60
+	}
+	s, _ := run(t, 7, hours)
 	r, err := s.Verify()
 	if err != nil || !r.OK {
 		t.Fatalf("chain: %+v %v", r, err)

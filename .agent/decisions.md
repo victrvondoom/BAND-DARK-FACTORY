@@ -78,7 +78,7 @@ Unproven · Supervised · Trusted · Autonomous · Lights-out.
 - `internal/engine` — pure functions. No I/O, no clock reads, no randomness. Takes facts + `now`, returns decisions.
 - `internal/ledger` — SQLite (`modernc.org/sqlite`, pure Go, no cgo). WAL, `_txlock=immediate`, busy retries.
   Tables: meta, zones, agents, trust, orders, outcomes, zone_light, events. Events are hash-chained.
-- `internal/config` — loads `.band/factory.yaml` (factory + policy), `.band/zones.yaml`, `.band/band.yaml` (agents, humans).
+- `internal/config` — loads `.band/factory.yaml` (factory name, zones, agents, policy).
 - `internal/service` — every operation is one transaction: read facts, ask engine, write state, append events, return `Result`.
 - `internal/server` — `net/http` (Go 1.22 patterns). REST under `/api/v1`. SSE at `/api/v1/stream`.
   The stream **tails the events table** (poll `id > last` every 150ms), so writes from any process

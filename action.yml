@@ -1,0 +1,28 @@
+name: band-guard
+description: Block pull requests for BAND work orders unless the ledger attested the exact head commit.
+branding:
+  icon: shield
+  color: orange
+inputs:
+  attest-key:
+    description: The factory's attestation key (store it as a repository secret).
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version: "1.24"
+    - name: Collect PR comments
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" \
+          --jq '.[].body' > "$RUNNER_TEMP/band-comments.txt" || true
+    - name: band guard
+      shell: bash
+      env:
+        BAND_ATTEST_KEY: ${{ inputs.attest-key }}
+        BAND_COMMENTS_FILE: ${{ runner.temp }}/band-comments.txt
+      run: go run "${{ github.action_path }}/cmd/band" guard
