@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node -e \"require('fs').writeFileSync('../internal/ui/dist/.keep','')\"",
     "preview": "vite preview",
     "test": "vitest run"
   },

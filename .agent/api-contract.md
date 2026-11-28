@@ -42,7 +42,7 @@ All return `Envelope`. Rule refusal → HTTP 409 with `error.code`. Body fields 
 | POST | `/factory/resume` | `{ by? }` |
 | POST | `/factory/lights` | `{ by?, max_darkness: 0..4 }` — the master light switch |
 | PUT | `/policy` | `{ by?, policy: Partial<Policy> }` |
-| GET/POST | `/sim` | GET → `SimStatus`; POST `{ running?: boolean, speed?: number }` (rehearsal only) |
+| GET/POST | `/sim` | GET → bare `SimStatus`; POST `{ running?: boolean, speed?: number }` → `Envelope<SimStatus>` (rehearsal only) |
 
 ## Writes (agents)
 

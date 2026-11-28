@@ -326,7 +326,7 @@ export interface Metrics {
 }
 
 // ---------- policy ----------
-export type Policy = Record<string, number | boolean | number[]>;
+export type Policy = Record<string, number | boolean | number[] | Record<string, number | number[]>>;
 
 export interface PolicyField {
   key: string;

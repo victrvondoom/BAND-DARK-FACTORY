@@ -20,3 +20,9 @@ every /agents/{id}, /metrics, /ledger, /ledger/verify, /policy, /sim.
    (`benched`, `at_capacity`, …: shown with underscores replaced). Consider adding `priorities`, `event_kinds`, `reasons` to Vocab.
 5. Note: state `ANDON` maps to station `intake` in /meta, so an andon'd order jumps back to the intake column on the floor
    (its `halted_from` is where it was stopped). If you'd rather it stay where it stopped, set `order.station` from `halted_from`.
+
+## Lead resolution
+1. Fixed in Go (findings/touched_paths default to []) and UI tolerates old rows.
+2. Policy TS type widened.
+3. Documented in api-contract.md.
+4. Open: add priorities, event kinds and dispatch reasons to /meta.
