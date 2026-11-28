@@ -13,7 +13,6 @@ import type {
   OrderDetail,
   Policy,
   PolicyField,
-  Role,
   SimStatus,
   Snapshot,
   State,
@@ -121,8 +120,8 @@ async function request<T>(method: string, path: string, body?: unknown, retried 
   }
   const data = (await res.json()) as T;
   // Writes return an Envelope; a refusal can arrive with 200 + ok:false on some paths.
-  if (isWrite && data && typeof data === 'object' && 'ok' in data && (data as Envelope).ok === false) {
-    const e = (data as Envelope).error;
+  if (isWrite && data && typeof data === 'object' && 'ok' in data && (data as unknown as Envelope).ok === false) {
+    const e = (data as unknown as Envelope).error;
     throw new ApiError(res.status, e?.code ?? 'refused', e?.message ?? 'The ledger refused this action.', e?.violations ?? []);
   }
   return data;
@@ -191,4 +190,3 @@ export const api = {
 };
 
 export type Api = typeof api;
-export type { Role };

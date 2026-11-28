@@ -389,6 +389,9 @@ func (s *Service) Submit(agent string, wo int, sub Submission) (*Result, error) 
 			LinesAdded: sub.LinesAdded, LinesRemoved: sub.LinesRemoved, TestsRun: sub.TestsRun, TestsPassed: sub.TestsPassed,
 			EvidenceHash: sub.EvidenceHash, SHA: sub.SHA, Text: sub.Summary + "\n" + sub.DiffExcerpt + "\n" + sub.Branch}, p)
 		sub.By, sub.At, sub.OutOfPlan = agent, now.Format(time.RFC3339), pg.OutOfPlan
+		if sub.TouchedPaths == nil {
+			sub.TouchedPaths = []string{}
+		}
 		sub.DiffExcerpt = "" // never store diff text (it may hold the secret we just caught)
 		o.Submissions++
 		o.Submission = mustJSON(sub)
@@ -566,6 +569,9 @@ func (s *Service) Inspect(agent string, wo int, in InspectionIn) (*Result, error
 	}
 	if len(in.Findings) > 50 {
 		in.Findings = in.Findings[:50]
+	}
+	if in.Findings == nil {
+		in.Findings = []string{} // the contract says an array, never null
 	}
 	err := s.tx(func(tx *ledger.Tx) error {
 		o, err := s.load(tx, wo)

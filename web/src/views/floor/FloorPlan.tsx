@@ -22,6 +22,8 @@ function usePowerUp(): boolean {
 
 const UNZONED = '__unzoned__';
 const DONE_SHOWN = 3;
+const CELL_SHOWN = 6;
+const urgency = (o: Order) => (o.state === 'ANDON' || o.state === 'REGRESSED' ? 0 : needsHuman(o) ? 1 : 2);
 
 interface Bay {
   id: string;
@@ -120,8 +122,10 @@ export function FloorPlan({ vocab, zones, orders }: { vocab: Vocab; zones: Zone[
                 {stations.map((st) => {
                   let list = bay.cells[st] ?? [];
                   const isDone = st === terminalStation;
-                  const more = isDone && list.length > DONE_SHOWN ? list.length - DONE_SHOWN : 0;
-                  if (isDone) list = list.slice(-DONE_SHOWN);
+                  const cap = isDone ? DONE_SHOWN : CELL_SHOWN;
+                  const more = list.length > cap ? list.length - cap : 0;
+                  if (isDone) list = list.slice(-cap);
+                  else if (more) list = [...list].sort((a, b) => urgency(a) - urgency(b)).slice(0, cap);
                   return (
                     <div
                       key={st}

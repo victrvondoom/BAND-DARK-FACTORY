@@ -14,23 +14,7 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:2263',
         changeOrigin: false,
-        // SSE must pass through unbuffered: disable compression and keep the socket open.
-        configure: (proxy) => {
-          proxy.on('proxyReq', (proxyReq, req) => {
-            if (req.url?.startsWith('/api/v1/stream')) {
-              proxyReq.setHeader('Accept-Encoding', 'identity');
-            }
-          });
-          proxy.on('proxyRes', (proxyRes, req, res) => {
-            if (req.url?.startsWith('/api/v1/stream')) {
-              proxyRes.headers['cache-control'] = 'no-cache, no-transform';
-              proxyRes.headers['x-accel-buffering'] = 'no';
-              res.flushHeaders?.();
-            }
-          });
-        },
-        timeout: 0,
-        proxyTimeout: 0,
+        // SSE passes through unbuffered: the proxy streams responses and the server sends no compression.
       },
     },
   },

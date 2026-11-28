@@ -24,8 +24,10 @@ export default function PolicyView() {
         <>
           <div className="policy-top">
             <LightSwitch vocab={meta.data} current={factory.max_darkness} />
-            <LineControl halted={factory.halted} reason={factory.halt_reason} />
-            {factory.mode === 'rehearsal' && <Rehearsal />}
+            <div className="policy-side">
+              <LineControl halted={factory.halted} reason={factory.halt_reason} />
+              {factory.mode === 'rehearsal' && <Rehearsal />}
+            </div>
           </div>
           {policy.error && !policy.data ? (
             <ErrorState error={policy.error} retry={() => policy.refetch()} />

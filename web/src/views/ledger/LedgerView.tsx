@@ -18,7 +18,7 @@ export default function LedgerView() {
   const kind = params.get('kind') ?? '';
   const actor = params.get('actor') ?? '';
   const woRaw = params.get('wo') ?? '';
-  const wo = woRaw && /^\d+$/.test(woRaw) ? Number(woRaw) : '';
+  const wo: number | '' = woRaw && /^\d+$/.test(woRaw) ? Number(woRaw) : '';
   const [older, setOlder] = useState<LedgerEvent[]>([]);
   const [report, setReport] = useState<ChainReport | null>(null);
   const filters = { kind, actor, wo, limit: PAGE };

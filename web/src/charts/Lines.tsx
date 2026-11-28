@@ -1,7 +1,13 @@
 import { useState, type PointerEvent } from 'react';
 import { scaleLinear, scaleUtc } from 'd3-scale';
-import { curveMonotoneX, curveStepAfter, line } from 'd3-shape';
+import { curveLinear, curveStepAfter, line } from 'd3-shape';
 import { Tooltip, useWidth } from './frame';
+
+/** UTC axis ticks in one style per axis: clock time within two days, else "Nov 29". */
+export function utcTick(d: Date, spanMs: number): string {
+  if (spanMs <= 48 * 3600_000) return d.toISOString().slice(11, 16);
+  return d.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
 
 export interface LineSeries {
   label: string;
@@ -55,9 +61,10 @@ export function Lines({
     .defined((d) => d[1] !== null)
     .x((d) => x(d[0]))
     .y((d) => y(d[1] as number))
-    .curve(step ? curveStepAfter : curveMonotoneX);
+    .curve(step ? curveStepAfter : curveLinear);
   const xTicks = x.ticks(Math.max(2, Math.floor(iw / 90)));
-  const tickFmt = x.tickFormat();
+  const span = x.domain()[1].getTime() - x.domain()[0].getTime();
+  const tickFmt = (d: Date) => utcTick(d, span);
 
   const onMove = (e: PointerEvent<SVGRectElement>) => {
     const box = (e.currentTarget as SVGRectElement).getBoundingClientRect();

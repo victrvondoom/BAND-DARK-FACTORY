@@ -160,7 +160,7 @@ function Detail({ o, vocab, now }: { o: OrderDetail; vocab: Vocab; now: string }
               )}
               <dt>Diff</dt>
               <dd className="num-inline">
-                +{o.submission.lines_added} −{o.submission.lines_removed} in {o.submission.touched_paths.length} paths
+                +{o.submission.lines_added} −{o.submission.lines_removed} in {(o.submission.touched_paths ?? []).length} paths
               </dd>
               <dt>Tests</dt>
               <dd>
@@ -204,7 +204,7 @@ function Detail({ o, vocab, now }: { o: OrderDetail; vocab: Vocab; now: string }
               </dd>
               <dt>Satisfaction</dt>
               <dd>{fmtPct(o.inspection.satisfaction)}</dd>
-              {o.inspection.findings.length > 0 && (
+              {(o.inspection.findings ?? []).length > 0 && (
                 <>
                   <dt>Findings</dt>
                   <dd>

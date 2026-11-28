@@ -171,7 +171,6 @@ function Body({ m, vocab, bucketMinutes }: { m: Metrics; vocab: Vocab; bucketMin
             ]}
             yFormat={(n) => fmtInt(n)}
             tipTime={tipTime}
-            endLabels
             ariaLabel="Lines of estimated human minutes and the review-everything baseline"
           />
         </ChartCard>
